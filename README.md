@@ -1,61 +1,41 @@
 # PHANTOM STRIKE
 
-A browser-based 3D shooting game starter with:
-- AI practice mode (Easy, Normal, Hard, Extreme)
-- Online private 1v1 rooms using six-character room codes
-- FPS / TPS camera toggle
-- Three maps: Abandoned City, Military Training Base, Desert Outpost
-- Keyboard/mouse and basic mobile touch controls
+Browser-based 3D shooter starter with AI practice and private 1-v-1 multiplayer.
 
-## Important: GitHub Pages is not the game server
+## Fix for GitHub Pages
 
-GitHub stores the source code, but GitHub Pages cannot run the Node.js + Socket.IO multiplayer server. For online play, deploy this project as a **Node web service** (Render, Railway, or another Node host). Both players then open the deployed website URL. The AI mode also runs from that deployed site.
+Upload the files in this repository's **top level** (especially `index.html`, `style.css`, and `game.js`). Do not upload only the `public` folder. The top-level files use relative paths (`./style.css` and `./game.js`), so they work when the GitHub Pages address includes a repository path such as `username.github.io/phantom-strike/`.
+
+GitHub Pages can host the front-end and AI practice mode. It cannot run the Node.js multiplayer server.
+
+## Enable online multiplayer
+
+1. Push this repository to GitHub.
+2. Create a Node web service on Render (or another Node.js host) using this same repository.
+3. Build command: `npm install`
+4. Start command: `npm start`
+5. Wait for deployment and copy the service URL, for example `https://your-service.onrender.com`.
+6. Open the GitHub Pages game. Select **Online Duel**, paste the server URL into **Multiplayer Server URL**, then create or join a room. Your friend uses the same server URL and the room code.
+
+The server uses `process.env.PORT` and serves the same top-level game files.
 
 ## Run locally
 
-1. Install Node.js 18 or newer.
-2. Download/clone this repository.
-3. Open a terminal in the project folder.
-4. Run:
+Requires Node.js 18+.
 
-   ```bash
-   npm install
-   npm start
-   ```
+```bash
+npm install
+npm start
+```
 
-5. Open `http://localhost:3000`.
-
-For testing with a friend on another network, deploy the project to a public Node host.
-
-## Deploy on Render
-
-1. Create a GitHub repository and upload all files in this folder (keep `server.js`, `package.json`, and the `public` folder at the repository root).
-2. In Render, create a **New Web Service** and connect the repository.
-3. Set **Build Command** to `npm install`.
-4. Set **Start Command** to `npm start`.
-5. Choose a Node runtime and deploy.
-6. Open the Render URL on both devices. One player selects Online Duel and creates a room; the other enters the code and joins.
-
-The server uses `process.env.PORT`, as required by common Node hosting providers.
+Open `http://localhost:3000`.
 
 ## Controls
 
-### Desktop
-- W / A / S / D: move
-- Mouse: aim
-- Left click: shoot (click once to lock mouse, then click to fire)
-- R: reload
-- Space: jump
-- C: crouch
-- V: switch FPS / TPS
-- Exit: leave match
+Desktop: WASD to move, mouse to aim, left click to fire, R reload, Space jump, C crouch, V switch FPS/TPS.
 
-### Mobile
-- Left virtual joystick: move
-- FIRE: shoot
-- JUMP / CROUCH / RELOAD: actions
-- FPS / TPS: switch camera
+Mobile: left joystick to move; on-screen FIRE, JUMP, CROUCH and RELOAD buttons.
 
 ## Current prototype limitations
 
-This is a playable starter, not a finished commercial shooter. It uses simple procedural 3D characters and environments, basic AI, and a lightweight server-authoritative room/health flow. It does not yet include account systems, matchmaking, anti-cheat, persistent statistics, advanced animation, or production-grade lag compensation. The server currently supports two players per room.
+This is an early playable prototype, not a finished commercial shooter. It has simple procedural character models, basic AI and lightweight room-based multiplayer. It does not yet include accounts, matchmaking, anti-cheat, persistent stats, advanced animations or lag compensation. Multiplayer is limited to two players per room. AI mode runs in the browser; online mode requires the separately deployed Node server.

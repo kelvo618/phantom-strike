@@ -45,7 +45,9 @@ async function connectOnline(action){
   playerName=$("playerName").value.trim()||"Phantom";
   if(!window.io){menuMessage.textContent="Online connection library did not load. Check your internet and refresh.";return;}
   menuMessage.textContent="Connecting to battle server...";
-  socket=io({transports:["websocket","polling"]});
+  const serverUrl=$("serverUrl").value.trim();
+  if(!serverUrl){menuMessage.textContent="Enter the multiplayer server URL first. AI Training works without it.";return;}
+  socket=io(serverUrl,{transports:["websocket","polling"]});
   socket.on("connect",()=>{
     const payload={name:playerName};
     socket.emit(action==="create"?"room:create":"room:join",action==="join"?{...payload,code:$("roomCode").value}:payload,result=>{
