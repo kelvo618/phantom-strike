@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#080d13">
+  <title>PHANTOM STRIKE</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar"><div class="brand"><span class="brand-mark">P</span><div><b>PHANTOM STRIKE</b><small>ONLINE COMBAT SYSTEM</small></div></div><div class="status"><i></i> SYSTEM READY</div></header>
+    <main id="menu" class="menu">
+      <section class="hero">
+        <p class="eyebrow">TACTICAL COMBAT // VERSION 1.0</p>
+        <h1>ENTER THE<br><em>BATTLEFIELD.</em></h1>
+        <p class="intro">Train alone against AI opponents or create a private room and challenge a friend online.</p>
+        <label class="field-label" for="playerName">CALLSIGN</label>
+        <input id="playerName" maxlength="16" placeholder="Enter your callsign" value="Phantom">
+        <div class="mode-grid">
+          <button class="mode-card selected" id="aiMode"><span class="mode-icon">01</span><b>AI TRAINING</b><small>Fight computer opponents</small></button>
+          <button class="mode-card" id="onlineMode"><span class="mode-icon">02</span><b>ONLINE DUEL</b><small>Battle a friend in real time</small></button>
+        </div>
+        <div id="aiOptions" class="options">
+          <label class="field-label" for="difficulty">AI DIFFICULTY</label>
+          <select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="extreme">Extreme</option></select>
+          <label class="field-label" for="mapSelect">BATTLE MAP</label>
+          <select id="mapSelect"><option value="city">Abandoned City</option><option value="base">Military Training Base</option><option value="desert">Desert Outpost</option></select>
+          <button class="primary" id="startAI">DEPLOY SOLO <span>→</span></button>
+        </div>
+        <div id="onlineOptions" class="options hidden">
+          <label class="field-label" for="roomCode">ROOM CODE</label>
+          <input id="roomCode" maxlength="6" placeholder="Enter friend's code">
+          <div class="button-row"><button class="primary" id="createRoom">CREATE ROOM</button><button class="secondary" id="joinRoom">JOIN ROOM</button></div>
+          <p class="hint">One player creates a room and shares the six-character code. The other player joins with that code.</p>
+        </div>
+        <p id="menuMessage" class="message" aria-live="polite"></p>
+      </section>
+      <aside class="intel">
+        <div class="intel-tag">MISSION BRIEFING</div><h2>NO BACKUP.<br>NO SECOND CHANCES.</h2>
+        <div class="intel-line"></div>
+        <div class="intel-row"><span>GAME MODE</span><b>SOLO / 1 VS 1</b></div>
+        <div class="intel-row"><span>CAMERA</span><b>FPS + TPS</b></div>
+        <div class="intel-row"><span>PLATFORMS</span><b>MOBILE + DESKTOP</b></div>
+        <div class="intel-row"><span>MAPS</span><b>3 LOCATIONS</b></div>
+        <p class="intel-foot">PHANTOM STRIKE // PRIVATE COMBAT NETWORK</p>
+      </aside>
+    </main>
+    <section id="game" class="hidden">
+      <div id="gameCanvas"></div>
+      <div class="hud">
+        <div class="hud-top"><div class="hud-box"><small>VITALS</small><b id="healthText">100</b><div class="health-track"><span id="healthFill"></span></div></div><div class="hud-box room-hud"><small id="modeLabel">AI TRAINING</small><b id="roomLabel">SOLO DEPLOYMENT</b></div><button id="viewToggle" class="hud-button">FPS / TPS</button><button id="exitGame" class="hud-button">EXIT</button></div>
+        <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i></div>
+        <div class="hud-bottom"><div class="weapon"><small>PRIMARY WEAPON</small><b>VX-9 ASSAULT RIFLE</b><span id="ammoText">30 / 120</span></div><div id="notice" aria-live="polite">MISSION ACTIVE</div></div>
+        <div id="respawn" class="respawn hidden"><b>YOU ARE DOWN</b><button id="respawnBtn" class="primary">RESPAWN</button></div>
+      </div>
+      <div id="mobileControls" class="mobile-controls">
+        <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
+        <div class="mobile-actions"><button id="jumpBtn">JUMP</button><button id="crouchBtn">CROUCH</button><button id="reloadBtn">RELOAD</button><button id="fireBtn" class="fire">FIRE</button></div>
+      </div>
+      <div class="controls-help" id="controlsHelp">WASD MOVE · MOUSE AIM · CLICK FIRE · R RELOAD · SPACE JUMP · C CROUCH · V CAMERA</div>
+    </section>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
